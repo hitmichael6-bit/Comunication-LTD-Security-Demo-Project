@@ -1,0 +1,255 @@
+/* ─────────────────────────────────────────────
+   style.css — Comunication LTD
+   Global stylesheet for all pages.
+───────────────────────────────────────────── */
+
+/* ── Reset & Base ─────────────────────────── */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Top Navigation Bar ───────────────────── */
+header {
+    background: #0f3460;
+    color: #fff;
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+header .brand {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #e94560;
+    text-decoration: none;
+}
+
+header nav a {
+    color: #cdd5e0;
+    text-decoration: none;
+    margin-left: 1.5rem;
+    font-size: 0.9rem;
+    transition: color 0.2s;
+}
+
+header nav a:hover {
+    color: #fff;
+}
+
+/* ── Page Wrapper ─────────────────────────── */
+.page {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+/* ── Card ─────────────────────────────────── */
+.card {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 24px rgba(15,52,96,0.12);
+    padding: 2.5rem 2rem;
+    width: 100%;
+    max-width: 420px;
+}
+
+.card h1 {
+    font-size: 1.5rem;
+    color: #0f3460;
+    margin-bottom: 0.3rem;
+    text-align: center;
+}
+
+.card .subtitle {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #666;
+    margin-bottom: 1.8rem;
+}
+
+/* Wider card for system screen */
+.card.wide {
+    max-width: 560px;
+}
+
+/* ── Alert Messages ───────────────────────── */
+.alert {
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.9rem;
+}
+
+.alert-error {
+    background: #fdecea;
+    color: #b71c1c;
+    border-left: 4px solid #e53935;
+}
+
+.alert-success {
+    background: #e8f5e9;
+    color: #1b5e20;
+    border-left: 4px solid #43a047;
+}
+
+/* ── Form Elements ────────────────────────── */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 0.4rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 0.65rem 0.9rem;
+    border: 1.5px solid #c9d3e0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    color: #1a1a2e;
+    background: #f8fafc;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #0f3460;
+    box-shadow: 0 0 0 3px rgba(15,52,96,0.1);
+    background: #fff;
+}
+
+/* ── Button ───────────────────────────────── */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 0.75rem;
+    background: #e94560;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 0.5rem;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: #c73652;
+}
+
+.btn:active {
+    transform: scale(0.98);
+}
+
+/* ── Footer Links ─────────────────────────── */
+.form-links {
+    margin-top: 1.2rem;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.form-links a {
+    color: #0f3460;
+    text-decoration: none;
+    display: block;
+    margin-top: 0.4rem;
+}
+
+.form-links a:hover {
+    text-decoration: underline;
+    color: #e94560;
+}
+
+/* ── System Screen — Customer Result ─────── */
+.customer-result {
+    background: #e8f5e9;
+    border-left: 4px solid #43a047;
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 1.2rem;
+    font-size: 0.95rem;
+    color: #1b5e20;
+}
+
+/* ── System Screen — Action Links ────────── */
+.action-links {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    justify-content: center;
+}
+
+.action-links a {
+    color: #0f3460;
+    font-size: 0.9rem;
+    text-decoration: none;
+    padding: 0.4rem 0.9rem;
+    border: 1.5px solid #0f3460;
+    border-radius: 20px;
+    transition: all 0.2s;
+}
+
+.action-links a:hover {
+    background: #0f3460;
+    color: #fff;
+}
+
+/* ── Vulnerable Version Banner ────────────── */
+.vuln-banner {
+    background: #fff3e0;
+    border-left: 5px solid #e65100;
+    border-radius: 6px;
+    padding: 0.6rem 1rem;
+    margin-bottom: 1.4rem;
+    font-size: 0.82rem;
+    color: #bf360c;
+    font-weight: 600;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+/* ── Divider ──────────────────────────────── */
+.divider {
+    border: none;
+    border-top: 1px solid #e8ecf0;
+    margin: 1.2rem 0;
+}
+
+/* ── Footer ───────────────────────────────── */
+footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.8rem;
+    color: #999;
+    background: #fff;
+    border-top: 1px solid #e8ecf0;
+}

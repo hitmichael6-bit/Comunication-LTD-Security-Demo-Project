@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<!-- VULNERABLE VERSION - register.ejs (VULN-2, VULN-3) -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register [VULNERABLE] – Comunication LTD</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('partials/header', {
+        brandHref: '/',
+        navLinks: '<a href="/login">Login</a>'
+    }) %>
+
+    <div class="page">
+        <div class="card">
+            <%- include('partials/vuln-banner') %>
+
+            <h1>Create Account</h1>
+            <p class="subtitle">Register a new staff account</p>
+
+            <% if (error) { %>
+                <div class="alert alert-error"><%= error %></div>
+            <% } %>
+            <% if (success) { %>
+                <div class="alert alert-success"><%= success %></div>
+            <% } %>
+
+            <form method="POST" action="/register">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username"
+                           required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email"
+                           required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password"
+                           required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword"
+                           name="confirmPassword" required autocomplete="off">
+                </div>
+                <button type="submit" class="btn">Register</button>
+            </form>
+
+            <div class="form-links">
+                <a href="/login">Already have an account? Login</a>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

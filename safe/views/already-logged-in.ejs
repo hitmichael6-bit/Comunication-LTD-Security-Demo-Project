@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Already Logged In – Comunication LTD</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('partials/header', {
+        brandHref: '/system',
+        navLinks: '<a href="/logout">Log Out</a>'
+    }) %>
+
+    <div class="page">
+        <div class="card">
+            <h1>Already Logged In</h1>
+            <p class="subtitle">
+                You are already signed in to your account.
+            </p>
+            <div class="form-links">
+                <a href="/system">Go back to the app</a>
+                <a href="/logout">Log out</a>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

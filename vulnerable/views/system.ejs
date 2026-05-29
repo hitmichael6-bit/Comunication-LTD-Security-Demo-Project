@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<%#
+    VULNERABLE VERSION — system.ejs
+
+    [VULN-4] STORED XSS
+
+    The customer name is displayed using the EJS
+    UNESCAPED output tag (percent-dash) below.
+    Any HTML or JavaScript in the name field is
+    injected into the page as live code.
+
+    Attack: in Full Name, submit:
+      <script>alert('XSS')</script>
+
+    Secure fix: change percent-dash to percent-equals.
+%>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System [VULNERABLE] – Comunication LTD</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('partials/header', {
+        brandHref: '/system',
+        navLinks: '<a href="/change-password">Change Password</a>'
+               + '<a href="/logout">Logout</a>'
+    }) %>
+
+    <div class="page">
+        <div class="card wide">
+            <%- include('partials/vuln-banner') %>
+
+            <h1>Customer Onboarding</h1>
+            <p class="subtitle">Add a new customer to the system</p>
+
+            <% if (error) { %>
+                <div class="alert alert-error"><%= error %></div>
+            <% } %>
+
+            <% if (newCustomer) { %>
+                <div class="customer-result">
+                    Customer added successfully:
+                    <%# VULN-4: percent-dash = unescaped = XSS %>
+                    <strong><%- newCustomer %></strong>
+                </div>
+            <% } %>
+
+            <form method="POST" action="/system">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="package">Package</label>
+                    <select id="package" name="package">
+                        <option value="Basic">Basic</option>
+                        <option value="Standard">Standard</option>
+                        <option value="Premium">Premium</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="sector">Sector</label>
+                    <input type="text" id="sector" name="sector" required>
+                </div>
+                <button type="submit" class="btn">Add Customer</button>
+            </form>
+        </div>
+    </div>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

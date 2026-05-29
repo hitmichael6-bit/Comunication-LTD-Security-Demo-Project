@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- VULNERABLE VERSION - login.ejs
+     SQL Injection demo: Username = ' OR '1'='1' -- -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login [VULNERABLE] - Comunication LTD</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header', { brandHref: '/', navLinks: '<a href="/register">Register</a>' }) %>
+    <div class="page">
+        <div class="card">
+            <%- include('partials/vuln-banner') %>
+            <h1>Welcome Back</h1>
+            <p class="subtitle">Sign in to your account</p>
+            <% if (error) { %>
+                <div class="alert alert-error"><%= error %></div>
+            <% } %>
+            <form method="POST" action="/login">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required autocomplete="off">
+                </div>
+                <button type="submit" class="btn">Login</button>
+            </form>
+            <div class="form-links">
+                <a href="/register">Don't have an account? Register</a>
+                <a href="/forgot-password">Forgot password?</a>
+            </div>
+        </div>
+    </div>
+    <%- include('partials/footer') %>
+</body>
+</html>

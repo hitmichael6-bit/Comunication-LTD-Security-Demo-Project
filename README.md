@@ -1,5 +1,19 @@
 # Comunication LTD — Security Demo Project
 
+---
+
+## Submitted by
+
+| Name | ID |
+|------|----|
+| Amit Gutfeld | 313161481 |
+| Guy Cohen | 211883277 |
+| Michael Chernyak | 209273689 |
+
+**GitHub Repository:** https://github.com/hitmichael6-bit/Comunication-LTD-Security-Demo-Project
+
+---
+
 This project is a side-by-side comparison of a secure and an insecure version of the same web app. Both versions do exactly the same thing, but the vulnerable one has intentional security flaws that can be exploited. The idea is to see the attacks working in practice and then look at how the secure version prevents them.
 
 - **safe/** — properly secured implementation (port 3000)
@@ -39,21 +53,21 @@ The safe version fixes all four: parameterized queries, bcrypt hashing (12 round
 ### 1. Install dependencies for the safe version
 
 ```powershell
-cd d:\Misc\computer_security_project\safe
+cd safe
 npm install
 ```
 
 ### 2. Install dependencies for the vulnerable version
 
 ```powershell
-cd d:\Misc\computer_security_project\vulnerable
+cd vulnerable
 npm install
 ```
 
 ### 3. Create the safe database
 
 ```powershell
-cd d:\Misc\computer_security_project\safe
+cd safe
 mysql -u root -p < sql_scripts/setup_db.sql
 ```
 
@@ -62,7 +76,7 @@ Enter your MySQL password when prompted. This creates the `comunication_ltd` dat
 ### 4. Create the vulnerable database
 
 ```powershell
-cd d:\Misc\computer_security_project\vulnerable
+cd vulnerable
 mysql -u root -p < sql_scripts/setup_vulnerable_db.sql
 ```
 
@@ -85,13 +99,13 @@ Open two separate terminals.
 
 **Terminal 1 — safe version:**
 ```powershell
-cd d:\Misc\computer_security_project\safe
+cd safe
 node app.js
 ```
 
 **Terminal 2 — vulnerable version:**
 ```powershell
-cd d:\Misc\computer_security_project\vulnerable
+cd vulnerable
 node app.js
 ```
 
@@ -108,8 +122,8 @@ Both apps only accept connections from localhost (`127.0.0.1`).
 Run these to wipe all rows and start fresh (useful between demos):
 
 ```powershell
-mysql -u root -p < d:\Misc\computer_security_project\safe\sql_scripts\clear_db.sql
-mysql -u root -p < d:\Misc\computer_security_project\vulnerable\sql_scripts\clear_vulnerable_db.sql
+mysql -u root -p < safe\sql_scripts\clear_db.sql
+mysql -u root -p < vulnerable\sql_scripts\clear_vulnerable_db.sql
 ```
 
 After clearing, re-run the setup scripts from steps 3 and 4 to recreate the tables.

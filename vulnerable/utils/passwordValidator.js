@@ -52,7 +52,8 @@ export function validatePassword(password) {
         };
     }
 
-    if (config.dictionary.includes(password.toLowerCase())) {
+    const lowercaseDictionary = config.dictionary.map(word => word.toLowerCase());
+    if (lowercaseDictionary.includes(password.toLowerCase())) {
         return {
             valid: false,
             message: 'Password is too common.'
